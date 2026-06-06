@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Crisis – Economía Familiar Bolivia</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- ======= HEADER ======= -->
+  <header id="inicio">
+    <div class="header-overlay">
+      <div class="header-content">
+        <span class="header-tag">HERRAMIENTA EDUCATIVA · BOLIVIA 2026</span>
+        <h1>Simulador de Abastecimiento,<br>Precios y Consumo Familiar</h1>
+        <p class="header-desc">
+          Una aplicación educativa e interactiva que modela matemáticamente cómo los
+          factores de crisis —escasez de carburantes, bloqueos, alza de precios y rumores—
+          afectan directamente la economía del hogar boliviano.
+        </p>
+        <a href="#simulador" class="btn-hero">Ir al Simulador ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= NAV ======= -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <span class="nav-logo">SimCrisis</span>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#contexto">Contexto</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#casos">Casos</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+        <li><a href="#creditos">Créditos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ======= CONTEXTO ======= -->
+    <section id="contexto">
+      <div class="container">
+        <h2 class="section-title">Contexto de la Crisis</h2>
+        <div class="context-grid">
+
+          <article class="context-card">
+            <img src="img/gasolia.jpg" alt="Estación de servicio — escasez de gasolina en Bolivia" />
+            <div class="context-card-body">
+              <h3>Escasez de Carburantes</h3>
+              <p>
+                Las largas filas en las estaciones de servicio reflejan un problema estructural:
+                las reservas bajan más rápido de lo que se reponen, afectando el transporte
+                público, la producción agrícola y la logística de distribución de alimentos.
+              </p>
+            </div>
+          </article>
+
+          <article class="context-card">
+            <img src="img/precios_alimentos.png" alt="Mercado de verduras en La Paz — alza de precios" />
+            <div class="context-card-body">
+              <h3>Alza de Precios en Alimentos</h3>
+              <p>
+                Los productos de la canasta básica —arroz, papa, aceite— han registrado
+                incrementos de hasta el 50 % en pocos meses. Las familias de bajos ingresos
+                destinan más del 60 % de su salario solo a alimentación.
+              </p>
+            </div>
+          </article>
+
+          <article class="context-card">
+            <img src="img/bloqueos.webp" alt="Bloqueo de carretera en Bolivia — conflicto social" />
+            <div class="context-card-body">
+              <h3>Bloqueos y Desvíos</h3>
+              <p>
+                Los conflictos sociales generan bloqueos que alargan rutas, encarecen el
+                transporte y retrasan la llegada de mercancías. El costo adicional se
+                traslada inevitablemente al consumidor final.
+              </p>
+            </div>
+          </article>
+
+          <article class="context-card">
+            <img src="img/canasta_familiar.jpg" alt="Compras en mercado popular boliviano" />
+            <div class="context-card-body">
+              <h3>Presupuesto Familiar Ajustado</h3>
+              <p>
+                Con sueldos estancados y gastos en aumento, miles de familias bolivianas
+                enfrentan un déficit mensual real. Este simulador ayuda a visualizar
+                y cuantificar ese impacto de forma objetiva.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SIMULADOR ======= -->
+    <section id="simulador">
+      <div class="container">
+        <h2 class="section-title">Simulador Interactivo</h2>
+        <p class="section-sub">Selecciona un escenario, ingresa los datos y presiona <strong>Calcular</strong>.</p>
+
+        <!-- Selector de escenario -->
+        <div class="scenario-tabs">
+          <button class="tab-btn active" onclick="cambiarEscenario('carburantes')">⛽ Carburantes</button>
+          <button class="tab-btn" onclick="cambiarEscenario('alimentos')">🛒 Alimentos</button>
+          <button class="tab-btn" onclick="cambiarEscenario('transporte')">🚌 Transporte</button>
+          <button class="tab-btn" onclick="cambiarEscenario('presupuesto')">💰 Presupuesto</button>
+          <button class="tab-btn" onclick="cambiarEscenario('escasez')">📦 Escasez</button>
+          <button class="tab-btn" onclick="cambiarEscenario('adquisitivo')">📉 Poder Adquisitivo</button>
+        </div>
+
+        <!-- ---- ESCENARIO A: CARBURANTES ---- -->
+        <div id="form-carburantes" class="form-panel active-panel">
+          <h3>Escenario A: Abastecimiento de Carburantes</h3>
+          <p class="form-desc">Calcula cuántos días durará la reserva de una estación de servicio con consumo y reabastecimiento diarios.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="c-reserva">Reserva inicial (litros)</label>
+              <input type="number" id="c-reserva" placeholder="Ej: 10000" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="c-consumo">Consumo diario (litros)</label>
+              <input type="number" id="c-consumo" placeholder="Ej: 1200" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="c-reabastecimiento">Reabastecimiento diario (litros)</label>
+              <input type="number" id="c-reabastecimiento" placeholder="Ej: 300" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="c-critico">Nivel crítico de reserva (litros)</label>
+              <input type="number" id="c-critico" placeholder="Ej: 2000" min="0" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-calcular" onclick="calcularCarburantes()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('carburantes')">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- ---- ESCENARIO B: ALIMENTOS ---- -->
+        <div id="form-alimentos" class="form-panel">
+          <h3>Escenario B: Precios de Alimentos</h3>
+          <p class="form-desc">Calcula el impacto del alza de precios en el gasto mensual de la familia.</p>
+          <div id="lista-productos">
+            <div class="producto-fila">
+              <div class="form-grid cuatro">
+                <div class="form-group">
+                  <label>Producto</label>
+                  <input type="text" class="p-nombre" placeholder="Ej: Arroz" />
+                </div>
+                <div class="form-group">
+                  <label>Precio anterior (Bs)</label>
+                  <input type="number" class="p-anterior" placeholder="Ej: 8" min="0" />
+                </div>
+                <div class="form-group">
+                  <label>Precio actual (Bs)</label>
+                  <input type="number" class="p-actual" placeholder="Ej: 11" min="0" />
+                </div>
+                <div class="form-group">
+                  <label>Cantidad (unid/semana)</label>
+                  <input type="number" class="p-cantidad" placeholder="Ej: 10" min="0" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-agregar" onclick="agregarProducto()">+ Agregar producto</button>
+          <div class="form-group" style="margin-top:1rem;">
+            <label for="a-semanas">Número de semanas del mes</label>
+            <input type="number" id="a-semanas" placeholder="Ej: 4" min="1" max="5" value="4" />
+          </div>
+          <div class="form-actions">
+            <button class="btn-calcular" onclick="calcularAlimentos()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('alimentos')">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- ---- ESCENARIO C: TRANSPORTE ---- -->
+        <div id="form-transporte" class="form-panel">
+          <h3>Escenario C: Costo de Transporte con Desvío</h3>
+          <p class="form-desc">Mide el gasto adicional provocado por bloqueos y desvíos viales.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="t-normal">Distancia normal (km)</label>
+              <input type="number" id="t-normal" placeholder="Ej: 10" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="t-desvio">Distancia con desvío (km)</label>
+              <input type="number" id="t-desvio" placeholder="Ej: 16" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="t-costo">Costo por kilómetro (Bs)</label>
+              <input type="number" id="t-costo" placeholder="Ej: 2" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="t-viajes">Viajes por semana</label>
+              <input type="number" id="t-viajes" placeholder="Ej: 5" min="0" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-calcular" onclick="calcularTransporte()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('transporte')">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- ---- ESCENARIO D: PRESUPUESTO ---- -->
+        <div id="form-presupuesto" class="form-panel">
+          <h3>Escenario D: Presupuesto Familiar</h3>
+          <p class="form-desc">Evalúa si el presupuesto familiar alcanza para cubrir los gastos básicos.</p>
+          <div class="form-group">
+            <label for="pr-presupuesto">Presupuesto disponible (Bs)</label>
+            <input type="number" id="pr-presupuesto" placeholder="Ej: 500" min="0" />
+          </div>
+          <div id="lista-compras">
+            <div class="producto-fila">
+              <div class="form-grid tres">
+                <div class="form-group">
+                  <label>Producto</label>
+                  <input type="text" class="pr-nombre" placeholder="Ej: Pan" />
+                </div>
+                <div class="form-group">
+                  <label>Precio unitario (Bs)</label>
+                  <input type="number" class="pr-precio" placeholder="Ej: 5" min="0" />
+                </div>
+                <div class="form-group">
+                  <label>Cantidad</label>
+                  <input type="number" class="pr-cantidad" placeholder="Ej: 7" min="0" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-agregar" onclick="agregarCompra()">+ Agregar item</button>
+          <div class="form-actions" style="margin-top:1rem;">
+            <button class="btn-calcular" onclick="calcularPresupuesto()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('presupuesto')">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- ---- ESCENARIO E: ESCASEZ ---- -->
+        <div id="form-escasez" class="form-panel">
+          <h3>Escenario E: Rumor de Escasez</h3>
+          <p class="form-desc">Simula cómo un rumor de desabastecimiento dispara la demanda y agota el stock.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="e-demanda">Demanda normal (unidades)</label>
+              <input type="number" id="e-demanda" placeholder="Ej: 100" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="e-porcentaje">Aumento por rumor (%)</label>
+              <input type="number" id="e-porcentaje" placeholder="Ej: 40" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="e-stock">Stock disponible (unidades)</label>
+              <input type="number" id="e-stock" placeholder="Ej: 120" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="e-familias">Número de familias/personas</label>
+              <input type="number" id="e-familias" placeholder="Ej: 50" min="0" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-calcular" onclick="calcularEscasez()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('escasez')">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- ---- ESCENARIO F: PODER ADQUISITIVO ---- -->
+        <div id="form-adquisitivo" class="form-panel">
+          <h3>Escenario F: Pérdida del Poder Adquisitivo</h3>
+          <p class="form-desc">Calcula cuánto ha perdido la familia en términos reales con el sueldo congelado.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ad-ingreso">Ingreso familiar mensual (Bs)</label>
+              <input type="number" id="ad-ingreso" placeholder="Ej: 2000" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="ad-gasto-ant">Gasto mensual anterior (Bs)</label>
+              <input type="number" id="ad-gasto-ant" placeholder="Ej: 1500" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="ad-gasto-act">Gasto mensual actual (Bs)</label>
+              <input type="number" id="ad-gasto-act" placeholder="Ej: 1900" min="0" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-calcular" onclick="calcularAdquisitivo()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('adquisitivo')">Limpiar</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======= RESULTADOS ======= -->
+    <section id="resultados">
+      <div class="container">
+        <h2 class="section-title">Resultados</h2>
+        <div id="resultado-container">
+          <p class="resultado-placeholder">Los resultados del simulador aparecerán aquí después de calcular.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CASOS DE ESTUDIO ======= -->
+    <section id="casos">
+      <div class="container">
+        <h2 class="section-title">Casos de Estudio para Probar</h2>
+        <p class="section-sub">Datos precargados para verificar el funcionamiento del simulador.</p>
+
+        <div class="casos-grid">
+
+          <article class="caso-card">
+            <div class="caso-header caso-carburante">
+              <span class="caso-num">Caso 1</span>
+              <span class="caso-icono">⛽</span>
+            </div>
+            <div class="caso-body">
+              <h4>Carburantes</h4>
+              <ul>
+                <li>Reserva inicial: <strong>10,000 litros</strong></li>
+                <li>Consumo diario: <strong>1,200 litros</strong></li>
+                <li>Reabastecimiento: <strong>300 litros/día</strong></li>
+                <li>Nivel crítico: <strong>2,000 litros</strong></li>
+              </ul>
+              <p class="caso-resultado">Resultado esperado: calcula cuántos días tarda en llegar al nivel crítico.</p>
+              <button class="btn-cargar" onclick="cargarCaso(1)">Cargar este caso</button>
+            </div>
+          </article>
+
+          <article class="caso-card">
+            <div class="caso-header caso-alimento">
+              <span class="caso-num">Caso 2</span>
+              <span class="caso-icono">🛒</span>
+            </div>
+            <div class="caso-body">
+              <h4>Alimentos (Bs)</h4>
+              <ul>
+                <li>Arroz: 8 Bs → 11 Bs · 10 unid</li>
+                <li>Papa: 7 Bs → 10 Bs · 8 unid</li>
+                <li>Aceite: 12 Bs → 18 Bs · 4 unid</li>
+              </ul>
+              <p class="caso-resultado">Resultado: gasto anterior, actual y diferencia en Bs.</p>
+              <button class="btn-cargar" onclick="cargarCaso(2)">Cargar este caso</button>
+            </div>
+          </article>
+
+          <article class="caso-card">
+            <div class="caso-header caso-transporte">
+              <span class="caso-num">Caso 3</span>
+              <span class="caso-icono">🚌</span>
+            </div>
+            <div class="caso-body">
+              <h4>Transporte con desvío</h4>
+              <ul>
+                <li>Distancia normal: <strong>10 km</strong></li>
+                <li>Distancia con desvío: <strong>16 km</strong></li>
+                <li>Costo por km: <strong>2 Bs</strong></li>
+                <li>Viajes por semana: <strong>5</strong></li>
+              </ul>
+              <p class="caso-resultado">Resultado: gasto adicional semanal por el desvío.</p>
+              <button class="btn-cargar" onclick="cargarCaso(3)">Cargar este caso</button>
+            </div>
+          </article>
+
+          <article class="caso-card">
+            <div class="caso-header caso-presupuesto">
+              <span class="caso-num">Caso 4</span>
+              <span class="caso-icono">💰</span>
+            </div>
+            <div class="caso-body">
+              <h4>Presupuesto familiar</h4>
+              <ul>
+                <li>Presupuesto disponible: <strong>500 Bs</strong></li>
+                <li>Total de compra: <strong>580 Bs</strong></li>
+              </ul>
+              <p class="caso-resultado">Resultado: el dinero no alcanza, faltan 80 Bs.</p>
+              <button class="btn-cargar" onclick="cargarCaso(4)">Cargar este caso</button>
+            </div>
+          </article>
+
+          <article class="caso-card">
+            <div class="caso-header caso-escasez">
+              <span class="caso-num">Caso 5</span>
+              <span class="caso-icono">📦</span>
+            </div>
+            <div class="caso-body">
+              <h4>Rumor de escasez</h4>
+              <ul>
+                <li>Demanda normal: <strong>100 unidades</strong></li>
+                <li>Aumento por rumor: <strong>40%</strong></li>
+                <li>Stock disponible: <strong>120 unidades</strong></li>
+              </ul>
+              <p class="caso-resultado">Resultado: nueva demanda 140, stock en déficit (–20 unid).</p>
+              <button class="btn-cargar" onclick="cargarCaso(5)">Cargar este caso</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CONCLUSIONES ======= -->
+    <section id="conclusiones">
+      <div class="container">
+        <h2 class="section-title">Conclusiones</h2>
+        <div class="conclusiones-grid">
+
+          <article class="conclusion-item">
+            <div class="conclusion-icon">📐</div>
+            <h4>Los modelos matemáticos revelan lo invisible</h4>
+            <p>
+              Expresar la crisis en números —reservas, tasas de consumo, porcentajes de aumento—
+              transforma percepciones subjetivas en datos objetivos que permiten tomar decisiones
+              informadas a nivel familiar y comunitario.
+            </p>
+          </article>
+
+          <article class="conclusion-item">
+            <div class="conclusion-icon">⚡</div>
+            <h4>El efecto acumulativo es mayor de lo esperado</h4>
+            <p>
+              Un aumento del 30 % en tres productos básicos, combinado con un desvío de transporte
+              y escasez de combustible, puede duplicar el gasto mensual real de una familia de
+              ingresos medios en pocas semanas.
+            </p>
+          </article>
+
+          <article class="conclusion-item">
+            <div class="conclusion-icon">🧮</div>
+            <h4>La herramienta como instrumento educativo</h4>
+            <p>
+              Este simulador demuestra que la programación web puede aplicarse a problemas sociales
+              concretos, convirtiendo fórmulas académicas en interfaces accesibles para cualquier
+              ciudadano, sin necesidad de conocimientos técnicos.
+            </p>
+          </article>
+
+          <article class="conclusion-item">
+            <div class="conclusion-icon">🏠</div>
+            <h4>La prevención requiere visibilidad</h4>
+            <p>
+              Conocer con antelación cuántos días dura la reserva de combustible o en qué punto
+              el presupuesto familiar entra en déficit permite planificar mejor y evitar
+              decisiones de pánico que agravan la escasez.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======= FOOTER / CRÉDITOS ======= -->
+  <footer id="creditos">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo">SimCrisis</span>
+          <p>Proyecto educativo · Programación Web I</p>
+        </div>
+        <div class="footer-creditos">
+          <h4>Créditos del Proyecto</h4>
+          <p><strong>Estudiante:</strong> David</p>
+          <p><strong>Materia:</strong> Programación Web I</p>
+          <p><strong>Universidad:</strong> Bolivia · 2026</p>
+          <p><strong>Temática:</strong> Simulador de crisis económica familiar</p>
+        </div>
+        <div class="footer-nota">
+          <h4>Nota Académica</h4>
+          <p>
+            Este proyecto es de carácter exclusivamente educativo y analítico.
+            No representa ninguna posición política. Los datos utilizados son
+            ilustrativos para fines de aprendizaje.
+          </p>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>© 2026 SimCrisis · Proyecto Final Programación Web I · Bolivia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
